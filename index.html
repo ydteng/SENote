@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENote - Selective Encryption Notebook</title>
+  <meta name="description" content="A secure note-taking tool with selective text encryption. Protect sensitive information within your notes.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🔐</span>
+          <h1>SENote</h1>
+        </div>
+      </div>
+      <div class="sidebar-actions">
+        <button id="btn-new-note" class="btn btn-primary btn-block">
+          <span>＋</span> New Note
+        </button>
+      </div>
+      <div class="note-list" id="note-list"></div>
+      <div class="sidebar-footer">
+        <button id="btn-import" class="btn btn-ghost btn-sm" title="Import notes">📥 Import</button>
+        <button id="btn-export" class="btn btn-ghost btn-sm" title="Export notes">📤 Export</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" id="main-area">
+      <div id="editor-view" style="display:none; flex-direction:column; height:100%;">
+        <div class="editor-header">
+          <input type="text" id="note-title" class="note-title-input" placeholder="Untitled Note" autocomplete="off">
+          <div class="editor-meta" id="editor-meta"></div>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button id="btn-encrypt" class="btn btn-accent btn-sm">🔒 Encrypt Selection</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="btn-export-single" class="btn btn-ghost btn-sm" title="Export this note">📤 Export Note</button>
+          </div>
+        </div>
+        <div class="editor-container">
+          <div id="editor" class="editor" contenteditable="true" spellcheck="true"></div>
+        </div>
+        <div class="status-bar" id="status-bar">
+          <span id="char-count">0 characters</span>
+          <span id="enc-count">0 encrypted blocks</span>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-state-icon">📝</div>
+        <h2>No Note Selected</h2>
+        <p>Create a new note or select one from the sidebar to start writing.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Hidden file input -->
+  <input type="file" id="file-input" accept=".json" style="display:none">
+
+  <script src="app.js"></script>
+</body>
+</html>
